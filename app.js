@@ -253,14 +253,14 @@ add("📖","Bedtime reading","2100","2115",15,"Relax with a book.",["Read for 15
 add("🌙","Bed routine","2115","2130",15,"Protect bedtime.",["Hygiene, set alarm, put away screens."]);
 add("🛏️","Sleep opportunity","2130",d===6?"0630":"0530",d===6?540:480,"Protect sleep.",["Lights out at 2130; allow the full sleep window."]);
 }
-schedule[d]={day:days[d],focus:(first?"Day 1: start each learning track from its first lesson. ":"")+"Protect sleep, dinner and work first. Follow the next learning assignment at a sustainable pace.",priority:{primary:"Sleep · Family · German",secondary:"Jim Stoppani · Guitar · Tang Soo Do",maintenance:"Reading · Film · Free time"},sessions:a};
+schedule[d]={day:days[d],focus:(first?"Day 1: start each learning track from its first lesson. ":"")+"Follow the next learning assignment at a sustainable pace.",priority:{primary:"German",secondary:"Jim Stoppani · Guitar · Tang Soo Do",maintenance:"Reading · Film · Free time"},sessions:a};
 }
 return schedule;
 }
 const ordoSettings=window.ORDOPlus?window.ORDOPlus.settings():null;
 const schedule=ordoSettings?window.ORDOPlus.adapt(buildSchedule(stages),ordoSettings,formatDateKey(new Date())):buildSchedule(stages);
 // Routine time stays in the scheduler but never becomes a daily task.
-function isActionable(s){return !!s.track||["Jim Stoppani workout","Family dinner","Sleep opportunity","Reading","Bedtime reading","Film Index","Weekly review","Priority time"].includes(s.name);}
+function isActionable(s){return !!s.track||["Jim Stoppani workout","Reading","Bedtime reading","Film Index","Weekly review","Priority time"].includes(s.name);}
 function isProtectedAnchor(s){return ["Family dinner","Sleep opportunity"].includes(s.name);}
 function displaySessionName(s){if(s.track==="german")return s.minutes<=15?"German · Anki":s.objective.startsWith("Speaking practice")?"German · Conversation":"German · Nicos Weg";if(s.track==="guitar")return "Guitar";if(s.track==="tang")return "Tang Soo Do";if(s.name==="Sleep opportunity")return "Bedtime / sleep";return s.name;}
 function displayedSteps(s){if(s.name==="Family dinner")return ["Family dinner completed."];if(s.name==="Sleep opportunity")return ["Kept the planned bedtime."];if(s.name==="Jim Stoppani workout")return ["Follow the workout or rest day assigned in Jim Stoppani.","Log the session in Jim Stoppani."];return s.steps;}
@@ -1026,7 +1026,7 @@ function openWeekDay(date){
  showView("dayView");
 }
 function renderReservedTime(host,data){
- host.innerHTML=data.sessions.map(s=>'<div class="reserved-row"><span>'+s.start+'–'+s.end+'</span><span>'+displaySessionName(s)+'</span></div>').join("");
+ host.innerHTML=data.sessions.filter(s=>!isProtectedAnchor(s)).map(s=>'<div class="reserved-row"><span>'+s.start+'–'+s.end+'</span><span>'+displaySessionName(s)+'</span></div>').join("");
 }
 renderDayActivities(timeline,now);
 renderReservedTime(document.getElementById("todayReserved"),todayData);

@@ -7,7 +7,7 @@
   var today = new Date();
   var day = schedule[today.getDay()];
   var dayKey = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"), String(today.getDate()).padStart(2, "0")].join("-");
-  var selectionKey = "ordo-top3-v2-" + dayKey + "-" + [stages.german,stages.guitar,stages.tang].join("-") + "-" + day.sessions.map(function(s){return String(s._originalIndex??s.name)+":"+String(s._variant||"");}).join("_");
+  var selectionKey = "ordo-top3-v3-" + dayKey + "-" + [stages.german,stages.guitar,stages.tang].join("-") + "-" + day.sessions.map(function(s){return String(s._originalIndex??s.name)+":"+String(s._variant||"");}).join("_");
   var progressKey = storageKey;
   var preferenceKey = "daniel-12-week-priorities";
   var topics = [
@@ -57,8 +57,6 @@
     return day.sessions.map(function (session, index) {
       var kinds = topicsFor(session.name + " " + session.objective);
       var score = 30 - index;
-      if (session.name === "Family dinner") score += 180;
-      if (session.name === "Sleep opportunity") score += 180;
       if (session.track === "german" && session.minutes >= 30) score += 100;
       if (session.name === "Jim Stoppani workout") score += 75;
       if (["Morning setup","Get ready","Breakfast","Commute and arrival","Work + breaks","Commute home","Home and dinner prep","Cleanup / household","Free time","Bed routine","Morning / breakfast","Shower / reset","Family, errands and lunch","Flexible family / dinner prep"].includes(session.name)) score -= 150;
@@ -97,8 +95,6 @@
     var labels = {
       "German Coach": "Practice German",
       "Jim Stoppani workout": "Jim Stoppani workout",
-      "Family dinner": "Family dinner",
-      "Sleep opportunity": "Protect bedtime",
       "Bible & Christianity Scholar": "Study the Bible",
       "Learning, Reading & Knowledge Coach": "Review key learning",
       "DOI": "Plan next week (DOI)",
