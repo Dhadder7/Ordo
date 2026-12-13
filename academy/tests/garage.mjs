@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const root=new URL('../',import.meta.url);
+const h=fs.readFileSync(new URL('index.html',root),'utf8');
+const expected=JSON.parse(fs.readFileSync(new URL('garage-photos/credits.json',root),'utf8'));
+const source=h.slice(h.indexOf('const garagePhotos='),h.indexOf('const systems='));
+const photos=JSON.parse(source.split('\n')[0].slice('const garagePhotos='.length,-1));
+assert.deepEqual(photos,expected);
+assert(Object.keys(photos).length>=30);
+for(const [name,p] of Object.entries(photos)){
+ assert.match(p.source,/^https:\/\/commons.wikimedia.org\/wiki\/File:/);
+ assert(p.author&&p.license&&p.caption&&p.width>=90&&p.height>=90,name);
+ const image=fs.readFileSync(new URL('garage-photos/'+p.file,root));
+ assert.equal(image.toString('ascii',8,12),'WEBP',name);
+}
+const D=JSON.parse(h.match(/^const D=(.*);$/m)[1]);
+const nodes={},doc={};
+function el(tag,text,cls){
+ return {tag,text,cls,children:[],dataset:{},attributes:{},value:'',textContent:text??'',hidden:false,append(...xs){this.children.push(...xs);for(const x of xs)if(x.id)nodes[x.id]=x;},replaceChildren(...xs){this.children=[];this.append(...xs);},querySelectorAll(selector){return this.children.filter(x=>x.tag===selector||selector==='button[data-garage-mode]'&&x.tag==='button');},querySelector(sel){return this.children.find(x=>x.cls===sel.slice(1));},setAttribute(k,v){this.attributes[k]=v;},removeAttribute(k){delete this.attributes[k];},focus(){doc.focused=this},showModal(){this.open=true;},close(){this.open=false;}};
+}
+const $=id=>nodes[id]??=el('div');
+const btn=(p,t,fn,c)=>{const b=el('button',t,c);b.onclick=fn;p.append(b);return b;};
+const context=vm.createContext({D,$,el,btn,add:(p,...x)=>p.append(...x),link:(p,t,href)=>p.append({tag:'a',text:t,href}),Object,Set,quiz:false,selected:null,save(){},stats(){},today:()=> '2026-12-13',S:{history:{},miss:{}}});
+vm.runInContext(source,context);
+const test=(s)=>vm.runInContext(s,context);
+test('partSourcing()');
+$('garageStoreQuery').value='UF624';test('runGarageSearch()');
+assert.equal($('garageStoreResults').children.length,4);
+assert.match($('garageStoreResults').children[2].href,/\/uf624\/v\/a\/123276\//);
+assert.match($('garageStoreResults').children[0].href,/partnum=UF624/);
+$('garageStoreQuery').value='97390';test('runGarageSearch()');
+assert.match($('garageStoreResults').children[1].href,/\/97390|spark-plug-97390/);
+$('garageStoreQuery').value='air filter';test('runGarageSearch()');
+assert.match($('garageStoreResults').children[3].href,/2013%20Honda%20Pilot%20air%20filter/);
+assert.match($('garageStoreResults').children[0].href,/2013%20Honda%20Pilot%20air%20filter/);
+$('partsourcing').children[0].children.find(x=>x.text==='Clear').onclick();
+assert.equal($('garageStoreQuery').value,'');
+assert.equal($('garageStoreResults').children.length,0);
+assert.equal(doc.focused,$('garageStoreQuery'));
+$('system').value='Common parts';test('diagram()');
+assert.equal($('diagram').children[0].children.length,9);
+assert($('diagram').children[0].children.every(n=>n.children[0].tag==='img'));
+$('garagePartFilter').value='coil pack';test('diagram()');
+const cards=$('diagram').children[0].children;assert.equal(cards.length,1);
+cards[0].onclick();assert.equal($('garageDialog').open,true);
+assert($('detail').children.some(x=>x.cls==='garage-part-detail'));
+test("garageMode('parts')");assert.equal($('garageParts').hidden,false);assert.equal($('garageLearn').hidden,true);
+test('garageInit()');$('garageSymptoms').children[0].onclick();assert.match($('garageTriage').children[1].text,/flashing/);
+$('garagePartFilter').value='blower motor';context.quiz=true;test('diagram()');
+assert.equal($('diagram').children[0].children.length,0);
+console.log('Garage: licensed photo assets, filtered gallery/part dialog, photo quiz, symptom triage, four targeted retailer links, and Clear verified.');

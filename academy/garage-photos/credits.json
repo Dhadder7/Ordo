@@ -1,0 +1,352 @@
+{
+  "Air filter": {
+    "file": "air-filter.webp",
+    "width": 500,
+    "height": 333,
+    "author": "Ilya Plekhanov",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Toyota engine air filter. The pleats and sealing rim are the identification cues.",
+    "source": "https://commons.wikimedia.org/wiki/File:Air_filter_for_Toyota_1KR-FE.jpg"
+  },
+  "Intake duct": {
+    "file": "intake-duct.webp",
+    "width": 500,
+    "height": 375,
+    "author": "Gearheadgirl",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "caption": "Aftermarket Camaro intake tubing; not the Pilot’s factory duct.",
+    "source": "https://commons.wikimedia.org/wiki/File:Cool-Air-intake.jpg"
+  },
+  "Throttle body": {
+    "file": "throttle-body.webp",
+    "width": 253,
+    "height": 450,
+    "author": "Musay16",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "Example throttle body; look for the round bore and butterfly plate.",
+    "source": "https://commons.wikimedia.org/wiki/File:Throttle_Body.jpg"
+  },
+  "Battery": {
+    "file": "battery.webp",
+    "width": 500,
+    "height": 375,
+    "author": "Azorbli",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "Installed battery shown during inspection; terminal position varies.",
+    "source": "https://commons.wikimedia.org/wiki/File:Car_battery.jpg"
+  },
+  "Ignition coil": {
+    "file": "ignition-coil.webp",
+    "width": 500,
+    "height": 281,
+    "author": "© Raimond Spekking",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "Example coil-on-plug with a long plug boot and connector. Not a Pilot fitment photo.",
+    "source": "https://commons.wikimedia.org/wiki/File:Delphi_V757501080-03-48230.jpg"
+  },
+  "Spark plug": {
+    "file": "spark-plug.webp",
+    "width": 500,
+    "height": 333,
+    "author": "Aidan Wojtas",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "caption": "Example spark plugs; note the ceramic insulator, threads and electrode end.",
+    "source": "https://commons.wikimedia.org/wiki/File:Spark_plugs.jpg"
+  },
+  "Alternator": {
+    "file": "alternator.webp",
+    "width": 500,
+    "height": 333,
+    "author": "Angelsharum",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Alternator from a 1993 Chevy Silverado. Note the pulley and ventilated case.",
+    "source": "https://commons.wikimedia.org/wiki/File:Alternator.jpg"
+  },
+  "Thermostat": {
+    "file": "thermostat.webp",
+    "width": 251,
+    "height": 450,
+    "author": "Josefus2003",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Removed automotive thermostat. A thermostat may be sold with a housing.",
+    "source": "https://commons.wikimedia.org/wiki/File:Carthermostat.jpg"
+  },
+  "Radiator": {
+    "file": "radiator.webp",
+    "width": 397,
+    "height": 450,
+    "author": "Bill Wrigley",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "Example radiator; look for the core, tanks and hose connections.",
+    "source": "https://commons.wikimedia.org/wiki/File:Automobile_radiator.jpg"
+  },
+  "Cooling fan": {
+    "file": "cooling-fan.webp",
+    "width": 500,
+    "height": 333,
+    "author": "Shixart1985 (Nenad Stojković)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "Cooling fan assembly removed from a vehicle.",
+    "source": "https://commons.wikimedia.org/wiki/File:Car_cooling_fan_removed_from_a_vehicle_in_a_workshop_during_repair_work.jpg"
+  },
+  "Master cylinder": {
+    "file": "master-cylinder.webp",
+    "width": 500,
+    "height": 375,
+    "author": "Ballista",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Installed Saab 9-5 master cylinder and reservoir. The translucent reservoir sits above the cylinder.",
+    "source": "https://commons.wikimedia.org/wiki/File:Brake_master_cylinder_and_reservoir.JPG"
+  },
+  "Brake caliper": {
+    "file": "brake-caliper.webp",
+    "width": 500,
+    "height": 375,
+    "author": "Alison Cassidy",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Two calipers removed, shown next to a vented brake rotor.",
+    "source": "https://commons.wikimedia.org/wiki/File:Brake_calipers.jpg"
+  },
+  "Brake rotor": {
+    "file": "brake-rotor.webp",
+    "width": 500,
+    "height": 325,
+    "author": "MZhil",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "Brake rotor and hub parts. The disc is the surface the pads grip.",
+    "source": "https://commons.wikimedia.org/wiki/File:RotorParts.jpg"
+  },
+  "Brake pad": {
+    "file": "brake-pad.webp",
+    "width": 500,
+    "height": 375,
+    "author": "Tokino",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "New and used disc brake pads. Compare the friction material against the backing plate.",
+    "source": "https://commons.wikimedia.org/wiki/File:Brakepad.jpg"
+  },
+  "Fuel injector": {
+    "file": "fuel-injector.webp",
+    "width": 299,
+    "height": 450,
+    "author": "storem",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "caption": "Example fuel injectors shown on the rail; the rail is the connecting tube.",
+    "source": "https://commons.wikimedia.org/wiki/File:Multi-point_Gasoline_fuel_injection_rail.jpg"
+  },
+  "Catalytic converter": {
+    "file": "catalytic-converter.webp",
+    "width": 500,
+    "height": 375,
+    "author": "Ballista",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Catalytic converter from a Saab; its position and housing shape vary.",
+    "source": "https://commons.wikimedia.org/wiki/File:Catalytic_Converter.JPG"
+  },
+  "Tie rod": {
+    "file": "tie-rod.webp",
+    "width": 500,
+    "height": 292,
+    "author": "Lemonnn",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "Real cutaway photograph of an inner tie rod.",
+    "source": "https://commons.wikimedia.org/wiki/File:Tie-rod.JPG"
+  },
+  "Strut / shock": {
+    "file": "strut-shock.webp",
+    "width": 500,
+    "height": 375,
+    "author": "Bukk",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "Removed strut assembly; the strut and coil spring are shown with other wheel-end parts.",
+    "source": "https://commons.wikimedia.org/wiki/File:Federbein.JPG"
+  },
+  "Wheel bearing": {
+    "file": "wheel-bearing.webp",
+    "width": 500,
+    "height": 433,
+    "author": "Cschirp",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "caption": "Opel rear wheel hub assembly with an integrated bearing.",
+    "source": "https://commons.wikimedia.org/wiki/File:Wheel_hub_assembly.jpg"
+  },
+  "CV axle": {
+    "file": "cv-axle.webp",
+    "width": 500,
+    "height": 375,
+    "author": "BiH",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "Example CV halfshaft; note the boots around the joints.",
+    "source": "https://commons.wikimedia.org/wiki/File:CV_joint_half_axle.jpg"
+  },
+  "Differential": {
+    "file": "differential.webp",
+    "width": 337,
+    "height": 450,
+    "author": "Kolossos",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Real differential cutaway; the gears are normally inside a housing.",
+    "source": "https://commons.wikimedia.org/wiki/File:Differentialgetriebe1.jpg"
+  },
+  "Fuse": {
+    "file": "fuse.webp",
+    "width": 500,
+    "height": 334,
+    "author": "Shixart1985 (Nenad Stojković)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "Example vehicle fuse panel. Read the cover and manual for the correct positions and ratings.",
+    "source": "https://commons.wikimedia.org/wiki/File:Closeup_of_the_car_fuses.jpg"
+  },
+  "Relay": {
+    "file": "relay.webp",
+    "width": 360,
+    "height": 450,
+    "author": "Leonard G.",
+    "license": "CC SA 1.0",
+    "licenseUrl": "https://creativecommons.org/licenses/sa/1.0/",
+    "caption": "Example automotive relay; this photo does not establish the wiring pinout.",
+    "source": "https://commons.wikimedia.org/wiki/File:AutomotiveRelay.jpg"
+  },
+  "Starter motor": {
+    "file": "starter-motor.webp",
+    "width": 500,
+    "height": 375,
+    "author": "Willdre",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Removed starter assembly; look for the main motor body and attached solenoid.",
+    "source": "https://commons.wikimedia.org/wiki/File:Automobile_starter.JPG"
+  },
+  "Cabin air filter": {
+    "file": "cabin-air-filter.webp",
+    "width": 500,
+    "height": 375,
+    "author": "Evitomotua",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "caption": "New and used cabin filters shown together. Filter size and airflow direction vary.",
+    "source": "https://commons.wikimedia.org/wiki/File:Kabinenluftfilter_Vergleich_neu_alt.JPG"
+  },
+  "A/C compressor": {
+    "file": "a-c-compressor.webp",
+    "width": 434,
+    "height": 450,
+    "author": "HDP",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "caption": "Example automotive compressor; not the 2013 Pilot part.",
+    "source": "https://commons.wikimedia.org/wiki/File:Wankel-Airco.jpg"
+  },
+  "Oil filter": {
+    "file": "oil-filter.webp",
+    "width": 500,
+    "height": 375,
+    "author": "Dvortygirl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Example engine oil filter. Filter type and part number are vehicle-specific.",
+    "source": "https://commons.wikimedia.org/wiki/File:Engine_oil_filter.JPG"
+  },
+  "Timing belt": {
+    "file": "timing-belt.webp",
+    "width": 322,
+    "height": 450,
+    "author": "Cain",
+    "license": "CC BY-SA 1.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/1.0/",
+    "caption": "Example timing belt. The teeth distinguish it from a typical accessory belt.",
+    "source": "https://commons.wikimedia.org/wiki/File:Timing_belt.jpg"
+  },
+  "Intake manifold": {
+    "file": "intake-manifold.webp",
+    "width": 500,
+    "height": 375,
+    "author": "epinkert",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "caption": "Mazda Miata lower intake manifold; note the separate runners.",
+    "source": "https://commons.wikimedia.org/wiki/File:Lower-intake-manifold.jpg"
+  },
+  "Brake pedal / booster": {
+    "file": "brake-pedal-booster.webp",
+    "width": 500,
+    "height": 311,
+    "author": "Ildar Sagdejev",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "caption": "Geo Storm vacuum brake booster; the brake pedal is not pictured.",
+    "source": "https://commons.wikimedia.org/wiki/File:2008-05-05_1990_Geo_Storm_GSi_vacuum_servo.jpg"
+  },
+  "Oxygen / A/F sensor": {
+    "file": "oxygen-a-f-sensor.webp",
+    "width": 500,
+    "height": 375,
+    "author": "dave_7",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "caption": "New and used oxygen sensors, showing the wiring lead and threaded probe.",
+    "source": "https://commons.wikimedia.org/wiki/File:New_vs_old_oxygen_sensors_%284144783963%29.jpg"
+  },
+  "Transmission": {
+    "file": "transmission.webp",
+    "width": 500,
+    "height": 445,
+    "author": "TTTNIS",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "caption": "Example Toyota automatic transaxle; the Pilot assembly is different.",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_A240E_automatic_transaxle.jpg"
+  },
+  "Fuel pump": {
+    "file": "fuel-pump.webp",
+    "width": 495,
+    "height": 450,
+    "author": "Austin Davis",
+    "license": "Free reuse by author; see source permission",
+    "licenseUrl": "",
+    "caption": "Representative removed fuel pump and sending assembly.",
+    "source": "https://commons.wikimedia.org/wiki/File:Fuelpump.jpg"
+  },
+  "Ball joint": {
+    "file": "ball-joint.webp",
+    "width": 500,
+    "height": 369,
+    "author": "Silverxxx",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "Ball joint and cutaway; note the stud, housing, and articulation.",
+    "source": "https://commons.wikimedia.org/wiki/File:Ball_joint_cross_section_%28from_English_Wikipedia_to_be_used_in_other_languages%29.jpg"
+  },
+  "Water pump": {
+    "file": "water-pump.webp",
+    "width": 500,
+    "height": 282,
+    "author": "Maly LOLek",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Example automotive water pump; shape and drive arrangement vary.",
+    "source": "https://commons.wikimedia.org/wiki/File:Pompa_wody2.jpg"
+  }
+}
