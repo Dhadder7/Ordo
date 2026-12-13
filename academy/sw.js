@@ -1,5 +1,5 @@
 /* Academy-only offline shell; never caches other ORDO routes, external sites or user records. */
-const CACHE='ordo-academy-shell-100-rc1';
+const CACHE='ordo-academy-shell-100-rc1-dth-20261213';
 const SCOPE=new URL(self.registration.scope);
 const INDEX=new URL('index.html',SCOPE).href;
 const ASSETS=['index.html','manifest.webmanifest','academy.svg','academy-192.png','academy-512.png'].map(p=>new URL(p,SCOPE).href);
