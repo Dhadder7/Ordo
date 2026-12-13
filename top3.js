@@ -57,7 +57,9 @@
     return day.sessions.map(function (session, index) {
       var kinds = topicsFor(session.name + " " + session.objective);
       var score = 30 - index;
-      if (session.track === "german" && session.minutes >= 30) score += 100;
+      if (session.track === "german" && session.minutes >= 30) score += 135;
+      if (session._originalIndex === "academy-leadership-v1") score += 165;
+      else if (String(session._originalIndex??"").startsWith("academy-")) score += 95;
       if (session.name === "Jim Stoppani workout") score += 75;
       if (["Morning setup","Get ready","Breakfast","Commute and arrival","Work + breaks","Commute home","Home and dinner prep","Cleanup / household","Free time","Bed routine","Morning / breakfast","Shower / reset","Family, errands and lunch","Flexible family / dinner prep"].includes(session.name)) score -= 150;
       score += overlapWeight(kinds, prefs.primary, 40);
@@ -94,6 +96,10 @@
   function shortTitle(sessionData) {
     var labels = {
       "German Coach": "Practice German",
+      "1SG / CSM Lab": "1SG / CSM Lab",
+      "Household & weekly planning": "Review finances & meals",
+      "Garage & practical project": "Garage / practical project",
+      "History & creative writing": "Write / research history",
       "Jim Stoppani workout": "Jim Stoppani workout",
       "Bible & Christianity Scholar": "Study the Bible",
       "Learning, Reading & Knowledge Coach": "Review key learning",

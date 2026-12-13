@@ -32,7 +32,7 @@ The phone must be on, able to reach the website and allowed to run the automatio
 
 ## What appears each morning?
 
-The weekday feed contains exactly three short, human-readable tasks from the published ORDO weekly curriculum, such as *Practice German*, *Train martial arts*, and *Practice chess*. For example:
+The weekday feed contains three short priorities: daily 1SG / CSM Lab, German, and rotating philosophy, garage, writing, music, art/wardrobe, practical projects, or household planning. Workouts, guitar, martial arts, reading, films and weekly review remain in ORDO. The personalized on-site Top 3 may differ. For example:
 
 - Monday: https://dhadder7.github.io/Ordo/top3-feed/Monday.txt
 - Saturday: https://dhadder7.github.io/Ordo/top3-feed/Saturday.txt
@@ -50,3 +50,6 @@ If no web connection is available or an action fails, that day's reminders might
 ## Suggested first test
 
 Test **ORDO Daily Auto** once while the Today's Top 3 list is empty (or after checking the three currently there). If three short tasks appear, then enable the morning automation. Avoid pressing it multiple times because it will create duplicates.
+
+## December 2026 update
+The same seven URLs and Shortcut input format remain. No new iPhone automation needed if ORDO Daily Auto is configured. The updated feeds apply on the next fetch. Native Shortcuts/Reminders cannot be inspected or edited remotely. Run once per day; avoid duplicate manual sends. Old reminders are not deleted. Academy additions start December 14 and fit discretionary blocks only. Busy/deadline/recovery mode may omit optional blocks; the static feed cannot see these settings. Treat the rotating reminder as optional. Keep duty, family, sleep and your existing training program unchanged.
