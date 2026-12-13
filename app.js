@@ -259,34 +259,35 @@ return schedule;
 }
 const ordoSettings=window.ORDOPlus?window.ORDOPlus.settings():null;
 
-/* Academy overlay effective 2026-12-14. Preserve original session IDs. */
-function withAcademyRoutine(raw,referenceDate=new Date(),mode="normal"){
- const academy="https://dhadder7.github.io/Ordo/academy/",life=academy+"?section=life";
- const focus=[
- ["household","🏡","Household & weekly planning",25,"Review the coming week.",["Use Mise en Place from Life Tools to plan meals and check pantry/freezer.","Review spending in your independently authorized Family Edition when available; otherwise review privately. Pick three weekly priorities."],life],
- ["philosophy","🏛️","Philosophy practice",15,"Practice critical reasoning.",["Complete one Academy philosophy lesson or argument workshop.","State the strongest objection and one revised conclusion."],academy+"?section=philosophy"],
- ["garage","🔧","Garage Lab",20,"Build practical diagnostic skill.",["Identify a component and explain its function and connections.","Work one fictional diagnostic case; verify evidence before choosing a part."],academy+"?section=garage"],
- ["writing","✍️","History & creative writing",20,"Create something rather than only consume.",["Write or research one paragraph for your history project or complete a Culture & Writing exercise.","Save a useful source or next question in your own research notes."],academy+"?section=culture"],
- ["music","🎵","Focused music listening",15,"Connect listening with guitar theory.",["Choose a recording from your existing Album Index; listen for form, rhythm or harmony.","Use the Academy chord lab if useful."],academy+"?section=skills"],
- ["culture","🎨","Art, wardrobe & recreation",15,"Rotate art appreciation, wardrobe and entertainment projects.",["Choose one: study an artwork, review outfits or garment care, or plan a home-cinema improvement.","Use your existing specialist app; no purchases required."],academy+"?section=development"],
- ["practical","🔧","Garage & practical project",30,"Apply one safe skill or work on a personal project.",["Complete a diagnostic case or safe vehicle inspection using verified service guidance.","Alternatively work on a home-cinema, household, art or digital-skills project; stop at the time limit."],academy+"?section=garage"]
- ];
- const minutes=t=>/^\d{4}$/.test(t||"")?Number(t.slice(0,2))*60+Number(t.slice(2)):NaN,clock=n=>String(Math.floor(n/60)).padStart(2,"0")+String(n%60).padStart(2,"0"),out={};
- for(let d=0;d<7;d++){
-  const dt=new Date(referenceDate);dt.setDate(dt.getDate()+d-referenceDate.getDay());const day=raw[d];
-  if(formatDateKey(dt)<"2026-12-14"){out[d]=day;continue}
-  const items=day.sessions.map((v,i)=>({...v,_originalIndex:v._originalIndex??i,steps:[...v.steps]}));
-  for(const v of items){const section=v.track==="german"||v.track==="guitar"?"skills":v.track==="tang"?"martial":null;if(section&&v.steps.length&&mode==="normal")v.steps[v.steps.length-1]+=" Optional: "+link(academy+"?section="+section,"Academy practice and recall")+" within this block, not extra homework."}
-  const leadership=S("🎖️","1SG / CSM Lab","","",10,"Daily judgment and Army systems practice.",["Open Academy Leadership: answer today's three judgment scenarios and four knowledge questions.","Review three Read / Research / Build objectives; complete them separately when time and authorized resources allow."],res("ORDO Academy Leadership",academy+"?section=leadership","Fictional practice only; no actual Soldier data."));leadership._originalIndex="academy-leadership-v1";
-  const [id,icon,name,n,objective,steps,url]=focus[d],rotation=S(icon,name,"","",n,objective,steps,res("Open assigned resource",url,"Use your existing specialist apps where appropriate."));rotation._originalIndex="academy-"+id+"-v1";
-  const blocks=items.map((v,i)=>({v,i,capacity:Number.isFinite(minutes(v.start))&&Number.isFinite(minutes(v.end))&&minutes(v.start)>=18*60+30?Math.max(0,v.minutes-(v.name==="Film Index"?75:20)):0})).filter(x=>["Free time","Buffer / free time","Film Index"].includes(x.v.name)&&x.capacity>=10).sort((a,b)=>Number(a.v.name==="Film Index")-Number(b.v.name==="Film Index")||b.capacity-a.capacity);
-  const chosen=blocks.find(x=>mode==="normal"&&x.capacity>=10+n)||blocks[0];
-  if(chosen){const v=chosen.v,insert=[leadership];if(mode==="normal"&&chosen.capacity>=10+n)insert.push(rotation);let t=minutes(v.start),used=0;for(const x of insert){x.start=clock(t);t+=x.minutes;used+=x.minutes;x.end=clock(t)}items.splice(chosen.i,1,...insert,{...v,start:clock(t),minutes:v.minutes-used})}
-  out[d]={...day,sessions:items,priority:{...day.priority,primary:"1SG / CSM Lab · German",secondary:"Jim Stoppani · "+name,maintenance:"Existing skills · reading · family / free time"},focus:day.focus+" Academy additions fit discretionary time; no catch-up at the expense of duty, family or sleep."+(chosen?"":" No extra Academy block fits today; use the lab only if convenient.")};
- }
- return out;
-}
 
+/* Daily core habits effective 2026-12-14; preserve historical session IDs. */
+function withAcademyRoutine(raw,referenceDate=new Date(),mode="normal"){
+ const academy="https://dhadder7.github.io/Ordo/academy/",life=academy+"?section=life",out={};
+ const mins=t=>/^\d{4}$/.test(t||"")?Number(t.slice(0,2))*60+Number(t.slice(2)):NaN,clock=n=>String(Math.floor(n/60)).padStart(2,"0")+String(n%60).padStart(2,"0");
+ function activity(id,icon,name,n,objective,steps,url){const v=S(icon,name,"","",n,objective,steps,res("Open resource",url,"Use the assigned app within this block."));v._originalIndex="academy-"+id+"-v1";return v}
+ for(let d=0;d<7;d++){
+ const date=new Date(referenceDate);date.setDate(date.getDate()+d-referenceDate.getDay());const day=raw[d];if(formatDateKey(date)<"2026-12-14"){out[d]=day;continue}
+ const items=day.sessions.map((v,i)=>({...v,_originalIndex:v._originalIndex??i,steps:[...v.steps]}));
+ for(const v of items){
+ if(v.name==="Film Index"||v.name==="Reading"){v.name="Free time";v.icon="☕";v.objective="Unscheduled leisure or family time.";v.steps=["Use this time as you choose."];v.resource=null;v.prompt="";v.track="";}
+ if(v.name==="Recovery / rest"&&mode!=="recovery"&&d===0){v.name="Jim Stoppani workout";v.objective="Daily training-plan check: follow prescribed workout or rest day.";v.resource=res("Jim Stoppani","https://www.jimstoppani.com/","Follow your program, including recovery.");v.steps=["Follow today's workout or rest day.","Log in Jim Stoppani."];}
+ if(v.name==="Weekly review")v.steps=["Review daily habits and Garage Lab.","Plan next week and review household finances privately in your authorized family workspace when available.","Preserve family time and sleep."];
+ }
+ const free=v=>["Free time","Buffer / free time"].includes(v.name);
+ for(let i=1;i<items.length;){if(free(items[i-1])&&free(items[i])&&items[i-1].end===items[i].start){items[i-1].end=items[i].end;items[i-1].minutes+=items[i].minutes;items.splice(i,1)}else i++}
+ const core=[
+ activity("leadership","🎖️","1SG / CSM Lab",10,"Daily leadership and systems practice.",["Answer three scenarios and four knowledge questions; review the practical objectives separately."],academy+"?section=leadership"),
+ activity("philosophy","🏛️","Philosophy practice",mode==="normal"?15:5,"Daily argument analysis.",["Complete a short lesson, identify the argument and consider one objection."],academy+"?section=philosophy")
+ ];
+ if(!items.some(v=>v.track==="guitar"))core.push(activity("guitar-daily","🎸","Guitar practice",mode==="normal"?20:10,"Daily guitar practice.",["Practice the current assignment, chord changes or song slowly; use Academy recall as needed."],academy+"?section=skills"));
+ if(mode==="normal"&&(d===2||d===6))core.push(activity("garage","🔧","Garage Lab",25,"Identify components and practice diagnosis.",["Complete an identification exercise and one fictional diagnostic case. Use verified service guidance for real work."],academy+"?section=garage"));
+ function place(task,names,after=0,reserve=0){const c=items.map((v,i)=>({v,i})).filter(({v})=>names.includes(v.name)&&Number.isFinite(mins(v.start))&&Number.isFinite(mins(v.end))&&mins(v.start)>=after&&v.minutes>=task.minutes+reserve).sort((a,b)=>mins(a.v.start)-mins(b.v.start))[0];if(!c)return false;const v=c.v,t=mins(v.start);task.start=clock(t);task.end=clock(t+task.minutes);const tail={...v,start:task.end,minutes:v.minutes-task.minutes};items.splice(c.i,1,task,...(tail.minutes>0?[tail]:[]));return true}
+ let missing=[];
+ if(d===0){const meal=activity("meal-prep","🍳","Sunday meal prep",60,"Prepare meals for the week.",["Open Mise en Place; check recipes and groceries, prepare ingredients or batch-cook, label and store safely."],life);if(!place(meal,["Family, errands and lunch","Flexible family / dinner prep"],10*60,45)&&!place(meal,["Free time","Buffer / free time"],18*60,15))missing.push(meal.name)}
+ for(const task of core){if(!place(task,["Free time","Buffer / free time"],18*60,10)&&!place(task,["Free time","Buffer / free time"],0,10)&&!((d===0||d===6)&&place(task,["Flexible family / dinner prep","Family, errands and lunch"],10*60,45)))missing.push(task.name)}
+ out[d]={...day,sessions:items,priority:{primary:"German · Workout · Nightly reading",secondary:"1SG / CSM · Philosophy · Guitar",maintenance:"Garage Tue/Sat · Sunday meal prep · existing martial arts"},focus:day.focus+" Daily habits; leisure is unscheduled."+(missing.length?" Flexible time unavailable for "+missing.join(", ")+"; use a short version if convenient, not at the expense of duty, recovery or sleep.":"")};
+ }return out;
+}
 const schedule=withAcademyRoutine(ordoSettings?window.ORDOPlus.adapt(buildSchedule(stages),ordoSettings,formatDateKey(new Date())):buildSchedule(stages),new Date(),ordoSettings?window.ORDOPlus.activeMode(ordoSettings,formatDateKey(new Date())):"normal");
 // Routine time stays in the scheduler but never becomes a daily task.
 function isActionable(s){return !!s.track||String(s._originalIndex??"").startsWith("academy-")||["Jim Stoppani workout","Reading","Bedtime reading","Film Index","Weekly review","Priority time"].includes(s.name);}

@@ -96,6 +96,9 @@
   function shortTitle(sessionData) {
     var labels = {
       "German Coach": "Practice German",
+      "Bedtime reading": "Nightly reading",
+      "Sunday meal prep": "Meal prep",
+      "Weekly review": "Weekly review & finances",
       "1SG / CSM Lab": "1SG / CSM Lab",
       "Household & weekly planning": "Review finances & meals",
       "Garage & practical project": "Garage / practical project",
@@ -132,7 +135,7 @@
     '<button type="button" class="secondary-button" id="ordoTop3Refresh">Recalculate</button></div>' +
     '<ol id="ordoTop3List" class="ordo-top3-list" aria-live="polite"></ol>' +
     '<div class="ordo-top3-actions"><button class="primary-button" type="button" id="ordoTop3Send">Send to Reminders</button>' +
-    '<button class="secondary-button" type="button" id="ordoTop3Copy">Copy Top 3</button></div>' +
+    '<button class="secondary-button" type="button" id="ordoTop3Copy">Copy Top 3</button><button class="secondary-button" type="button" id="ordoAllTasksSend">Send full daily list</button></div>' +
     '<p id="ordoTop3Message" class="ordo-top3-message" role="status"></p>' +
     '<details class="ordo-top3-help"><summary>One-time iPhone Shortcuts setup</summary>' +
     '<p>To populate the Apple Reminders widget, first create a Reminders list named <strong>Today\'s Top 3</strong>. Then create a Shortcut named <strong>ORDO Top 3</strong> in Apple Shortcuts, with these actions:</p>' +
@@ -140,8 +143,8 @@
     '<li><strong>Repeat with Each</strong>: use the Split Text output.</li>' +
     '<li>Inside the loop, <strong>Add New Reminder</strong>: title = <em>Repeat Item</em>, list = <em>Today\'s Top 3</em>.</li></ol>' +
     '<p>Choose that list in your Home Screen widget. Use <strong>Send to Reminders</strong> to export ORDO\'s personalized Top 3. Running it again adds duplicates; checking off a reminder does not automatically check off ORDO steps.</p>' +
-    '<details><summary>Optional: automatic morning delivery</summary><p>An iPhone Time of Day automation can run a separate <strong>ORDO Daily Auto</strong> Shortcut every morning. The automatic version downloads one short three-line text file for your current weekday and passes it into your existing <strong>ORDO Top 3</strong> Shortcut.</p>' +
-    '<p><strong>Important:</strong> the automatic feed follows ORDO\'s published weekly curriculum. Because personal 12-week priorities and completion data are stored locally in your browser, the feed cannot see those settings. Use <strong>Send to Reminders</strong> for personalized recommendations. Automatic runs may create duplicates and do not clear earlier tasks. Set the morning automation on your iPhone in Shortcuts.</p>' +
+    '<details><summary>Optional: automatic morning delivery</summary><p>An iPhone Time of Day automation can run a separate <strong>ORDO Daily Auto</strong> Shortcut every morning. The automatic version downloads one newline-separated full daily checklist for your current weekday and passes it into your existing <strong>ORDO Top 3</strong> Shortcut.</p>' +
+    '<p><strong>Important:</strong> the automatic feed follows ORDO\'s published weekly curriculum. Because personal 12-week priorities and completion data are stored locally in your browser, the feed cannot see those settings. Use <strong>Send to Reminders</strong> for personalized recommendations. The morning feed now includes all daily habits and day-specific tasks. Automatic runs may create duplicates and do not clear earlier tasks. Set the morning automation on your iPhone in Shortcuts.</p>' +
     '<p>Daily text source: <a href="top3-feed/Monday.txt" target="_blank" rel="noopener">example Monday feed</a>. <a href="AUTO_TOP3_SETUP.md" target="_blank" rel="noopener">Full setup instructions</a>.</p></details>' +
     '<a href="shortcuts://create-shortcut">Open Shortcuts to create it</a></details>';
   anchor.insertAdjacentElement("afterend", section);
@@ -198,6 +201,12 @@
     window.location.href = url;
   });
 
+  section.querySelector("#ordoAllTasksSend").addEventListener("click",function(){
+    var titles=[],seen=new Set();
+    day.sessions.filter(isActionable).forEach(function(s){var label=s.track==="german"?"Practice German":s.track==="guitar"?"Guitar practice":s.track==="tang"?"Tang Soo Do / martial arts":shortTitle(s);if(!seen.has(label)){seen.add(label);titles.push(label)}});
+    message.textContent="Opening Shortcuts with today's full list. Review existing reminders to avoid duplicates.";
+    window.location.href="shortcuts://run-shortcut?name="+encodeURIComponent("ORDO Top 3")+"&input=text&text="+encodeURIComponent(titles.join("\n"));
+  });
   document.addEventListener("change", function (event) {
     if (event.target && event.target.matches('input[type="checkbox"]')) {
       window.setTimeout(render, 0);

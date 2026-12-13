@@ -32,7 +32,7 @@ The phone must be on, able to reach the website and allowed to run the automatio
 
 ## What appears each morning?
 
-The weekday feed contains three short priorities: daily 1SG / CSM Lab, German, and rotating philosophy, garage, writing, music, art/wardrobe, practical projects, or household planning. Workouts, guitar, martial arts, reading, films and weekly review remain in ORDO. The personalized on-site Top 3 may differ. For example:
+The weekday feed now contains the full checklist: German, workout/recovery, 1SG Lab, philosophy, guitar, nightly reading, plus Tuesday/Saturday Garage Lab, scheduled martial arts, and Sunday meal prep and weekly review. The Shortcut name ORDO Top 3 is retained for compatibility; it splits any number of lines. For example:
 
 - Monday: https://dhadder7.github.io/Ordo/top3-feed/Monday.txt
 - Saturday: https://dhadder7.github.io/Ordo/top3-feed/Saturday.txt
@@ -43,7 +43,7 @@ If no web connection is available or an action fails, that day's reminders might
 
 - The feed is based on the published, fixed ORDO **weekly curriculum**, not the personalized selections or completed-step data stored privately in Safari localStorage. Those are not accessible to a background Shortcut and are not uploaded anywhere.
 - The ORDO website's **Send to Reminders** button still creates the more personalized set; you can continue using it instead of the daily feed.
-- The Shortcut does **not** delete or clear older tasks. Reminders from prior days can accumulate. Review/remove stale entries manually; otherwise the list may grow beyond three. Do not run both manual and automatic sync for the same day unless you intend to create duplicates.
+- The Shortcut does **not** delete or clear older tasks. Reminders from prior days can accumulate. Review completed and stale entries manually; the list now contains six or more daily items. Do not run both manual and automatic sync for the same day unless you intend to create duplicates.
 - Completed status in Reminders does not sync to ORDO.
 - All files are static/free; no external API keys or GitHub Actions are required.
 
@@ -53,3 +53,6 @@ Test **ORDO Daily Auto** once while the Today's Top 3 list is empty (or after ch
 
 ## December 2026 update
 The same seven URLs and Shortcut input format remain. No new iPhone automation needed if ORDO Daily Auto is configured. The updated feeds apply on the next fetch. Native Shortcuts/Reminders cannot be inspected or edited remotely. Run once per day; avoid duplicate manual sends. Old reminders are not deleted. Academy additions start December 14 and fit discretionary blocks only. Busy/deadline/recovery mode may omit optional blocks; the static feed cannot see these settings. Treat the rotating reminder as optional. Keep duty, family, sleep and your existing training program unchanged.
+
+## Full daily checklist — December 14, 2026
+Same seven feed URLs now supply 6–8 daily items, not just three. Keep ORDO Daily Auto and ORDO Top 3 unchanged; Repeat with Each processes each line. The list can still be named Today's Top 3; rename only if you update the destination in Shortcuts. Manual Send full daily list exports actual local schedule; automatic static feed cannot see local modes or completion. Use one method per day. Existing reminders are not cleared; duplicate protection requires device-side configuration. Sunday workout means follow the prescribed workout or rest day, not forced extra training. Leisure is unscheduled. Native iPhone execution remains unverified.
