@@ -447,7 +447,7 @@ function maintStatus(item,record,miles,now){
  const [, ,defMiles,defMonths]=item, r=record||{}, every=Number.isInteger(r.every)&&r.every>=0?r.every:defMiles, months=Number.isInteger(r.months)&&r.months>=0?r.months:defMonths;
  const dueMiles=every>0&&Number.isInteger(r.lastMiles)?r.lastMiles+every:null,dueDate=addMaintMonths(r.lastDate,months);
  if(dueMiles!==null&&miles!==null&&miles>=dueMiles||dueDate&&now>=dueDate)return ['Due for review','maint-due',dueMiles,dueDate];
- if(dueMiles!==null&&miles!==null&&dueMiles-miles<=500||dueDate&&now>=addMaintMonths(dueDate,-1))return ['Coming up','maint-due',dueMiles,dueDate];
+ if(dueMiles!==null&&miles!==null&&dueMiles-miles<=500||dueDate&&Date.parse(dueDate+'T00:00:00Z')-Date.parse(now+'T00:00:00Z')<=Math.min(30,months===1?7:30)*86400000)return ['Coming up','maint-due',dueMiles,dueDate];
  if(!Number.isInteger(r.lastMiles)&&!validMaintDate(r.lastDate))return ['History unknown — verify','maint-due',dueMiles,dueDate];
  if(every&&!Number.isInteger(r.lastMiles)||months&&!validMaintDate(r.lastDate))return ['Missing service baseline','maint-due',dueMiles,dueDate];
  return [dueMiles!==null||dueDate?'Tracked — not yet due':'Follow Maintenance Minder / condition','maint-ok',dueMiles,dueDate];
