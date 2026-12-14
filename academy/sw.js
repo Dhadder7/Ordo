@@ -1,8 +1,8 @@
 /* Academy-only offline shell; never caches other ORDO routes, external sites or user records. */
-const CACHE='ordo-academy-shell-garage-tracker-11-20261214';
+const CACHE='ordo-academy-shell-guided-courses-20261214';
 const SCOPE=new URL(self.registration.scope);
 const INDEX=new URL('index.html',SCOPE).href;
-const ASSETS=['index.html','manifest.webmanifest','academy.svg','academy-192.png','academy-512.png'].map(p=>new URL(p,SCOPE).href);
+const ASSETS=['index.html','guided-courses.js?v=1','manifest.webmanifest','academy.svg','academy-192.png','academy-512.png'].map(p=>new URL(p,SCOPE).href);
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ordo-academy-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',event=>{
