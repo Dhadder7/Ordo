@@ -1,5 +1,5 @@
 /* Academy-only offline shell; never caches other ORDO routes, external sites or user records. */
-const CACHE='ordo-academy-shell-100-rc1-dth-20261213';
+const CACHE='ordo-academy-shell-garage-tracker-11-20261214';
 const SCOPE=new URL(self.registration.scope);
 const INDEX=new URL('index.html',SCOPE).href;
 const ASSETS=['index.html','manifest.webmanifest','academy.svg','academy-192.png','academy-512.png'].map(p=>new URL(p,SCOPE).href);
@@ -9,7 +9,7 @@ self.addEventListener('fetch',event=>{
  const request=event.request,u=new URL(request.url);
  if(request.method!=='GET'||u.origin!==SCOPE.origin||!u.pathname.startsWith(SCOPE.pathname))return;
  if(request.mode==='navigate'&&(u.pathname===SCOPE.pathname||u.pathname===new URL(INDEX).pathname)){
-  event.respondWith(fetch(request).then(response=>{if(response.ok&&response.type==='basic'&&!response.redirected){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(INDEX,copy)).catch(()=>{}))}return response}).catch(()=>caches.open(CACHE).then(cache=>cache.match(INDEX)).then(r=>r||Response.error())));return;
+  event.respondWith(fetch(request,{cache:'no-store'}).then(response=>{if(response.ok&&response.type==='basic'&&!response.redirected){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(INDEX,copy)).catch(()=>{}))}return response}).catch(()=>caches.open(CACHE).then(cache=>cache.match(INDEX)).then(r=>r||Response.error())));return;
  }
  if(!ASSETS.includes(u.href))return;
  event.respondWith(caches.open(CACHE).then(cache=>cache.match(request)).then(cached=>cached||fetch(request)));
